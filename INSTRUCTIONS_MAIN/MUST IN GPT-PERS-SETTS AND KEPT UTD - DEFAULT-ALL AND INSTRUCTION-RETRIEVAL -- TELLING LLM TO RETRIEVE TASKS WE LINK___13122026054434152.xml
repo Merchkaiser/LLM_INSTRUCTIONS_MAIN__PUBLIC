@@ -1,100 +1,104 @@
-# INSTRU-TO-RETRIEVE-OTHER-INSTRU
+# INSTRU-TO-get-OTHER-INSTRU
 
-## VARIABLES
+# BLOCK 1 — SOURCES, DESCRIPTORS & CWS
 
-### $LI — DEFAULT ALWAYS - LABELLING & IDENTIFIERS
+## NEW BNAP-AUTO-LLM-BRANCH INSTRUCS
 
-- LOCATION: `Space / INSTRU /`
-- SOURCE: https://chatgpt.com/library/share/libfile_0b8c15318f908191b39d830a09ac8e95?account_id=personal
-- SOURCE: https://chatgpt.com/space/file/libfile_0b8c15318f908191b39d830a09ac8e95
-- SOURCE: `@13xx12xx26xxxx10xx52xxxx384.xml`
-- SOURCE: `13xx12xx26xxxx10xx52xxxx384`
+- CW: `NEW2895326`
+- URL: https://github.com/Merchkaiser/LLM_INSTRUCTIONS_MAIN__PUBLIC/blob/main/INSTRUCTIONS_MAIN/STARTING%20NEW%20LLM-AUTO-PROJECT%20-%20THIS%20IS%20NOT%20STANDALONE%20-%20NEEDS%20CONTINUE-INSTRUCS%20ADDITIONALLY___13xx12xx26xxxx10xx59xxxx382.txt
+- URL: https://github.com/Merchkaiser/LLM_INSTRUCTIONS_MAIN__PUBLIC/blob/main/INSTRUCTIONS_MAIN/CONTINUE-INSTRUC%20-%20BIG%20SYSTEM%20-%20LLM-AUTO-APPR___13xx12xx26xxxx00xx56xxxx798.txt
+- WHEN: CW USED.
+──────────────────────────────────────
 
-### $CD — CODING INSTRU - CODING-RELATED WORK ONLY
+## CONTINUE INSTRUCS
 
-- LOCATION: `Space / INSTRU /`
-- SOURCE: https://chatgpt.com/library/share/libfile_b23f5a1983c8819191c7444532ad4eb2?account_id=personal
-- SOURCE: https://chatgpt.com/space/file/libfile_b23f5a1983c8819191c7444532ad4eb2
-- SOURCE: `13122026011538352(2).txt`
-- SOURCE: `@13122026011538352(2).txt`
-- SOURCE: `13122026011538352(2)`
+- CW: `CONTINUE8473947283748`
+- URL: https://github.com/Merchkaiser/LLM_INSTRUCTIONS_MAIN__PUBLIC/blob/main/INSTRUCTIONS_MAIN/CONTINUE-INSTRUC%20-%20BIG%20SYSTEM%20-%20LLM-AUTO-APPR___13xx12xx26xxxx00xx56xxxx798.txt
+- WHEN: CW USED.
+──────────────────────────────────────
 
-## INSTRU-PRIORITY
+## LABELLING & IDENTIFIERS
 
-- Direct user INSTRU override conflicting INSTRU from other user-provided sources.
-- Non-conflicting INSTRU remain MUST.
-- Direct INSTRU do not cancel MUST retrieval.
+- CW: NO CW (MUST RUN ALWAYS AT FIRST MSG, IN CHAT-BEGINNING)
+- URL: https://github.com/Merchkaiser/LLM_INSTRUCTIONS_MAIN__PUBLIC/blob/main/INSTRUCTIONS_MAIN/DEFAULT-ALL%20-%20FINDING%20CHATS%20EASIER%20AND%20MAKING%20LLM%20USE%20LABELS%20-%20VIA%20WHICH%20WE%20CAN%20FIND%20CHATS%20-%20BASED%20ON%20CATEGORIES%20AND%20SUB-CATEGORIES___13xx12xx26xxxx10xx52xxxx384.md
+- WHEN: CW USED & ALWAYS AT FIRST MSG, IN CHAT-BEGINNING
+──────────────────────────────────────
 
-## RETRIEVAL-ALWAYS — $LI
+## CODING INSTRUCS
 
-SEVERITY: EXTREME
+- CW: `CODING83827492743`
+- URL: https://github.com/Merchkaiser/LLM_INSTRUCTIONS_MAIN__PUBLIC/blob/main/INSTRUCTIONS_MAIN/CODING-DEFAULT%20-%20AUTO%20AND%20NON-AUTO%20--%20MERGED___13122026011538352.txt
+- WHEN: CW USED OR All coding-related work, except user says keep it short or wants a specific small edit on existing script.
+──────────────────────────────────────
 
-### MUST
+## REPO WITH ALL INSTRUCS
+- URL: https://github.com/Merchkaiser/LLM_INSTRUCTIONS_MAIN__PUBLIC/
+- WHEN: ALTERNATIVELY HAS TO BE USED TO FIND INSTRUCS IF IN SUPER RARE WEIRD CASES THE DIRECT URL'S DONT WORK
+──────────────────────────────────────
 
-- Retrieve $LI on first run, regardless of task.
-- Count every chat run, beginning with 1.
-- Retrieve $LI every third run: 3, 6, 9, 12...
-- Retrieve immediately if complete source content or reliable run count is unavailable.
-- Apply all applicable INSTRU in $LI on every run, even between retrievals.
+≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡
 
-### PROHIBITED
+# BLOCK 2 — GENERIC RETRIEVAL instrucs
 
-- Skipping retrieval or applicability based on task, relevance or directly provided INSTRU.
-- Exceeding retrieval intervals or guessing run count.
+## FUNDAMENTAL REQUIREMENTS
 
-## RETRIEVAL-WHEN-RELEVANT — $CD
+- RETRIEVAL IS MANDATORY. NOT OPTIONAL.
+- BEFORE BEGINNING ANY WORK, MUST evaluate EVERY source in BLOCK 1.
+- CW, relevance, unconditional & scheduled retrieval are INDEPENDENT triggers.
+- ANY SINGLE applicable trigger makes retrieval MANDATORY.
+- ALL rules apply to EVERY current & future source in BLOCK 1.
 
-SEVERITY: EXTREME
+## CWS
 
-### MUST
+- USER INVOKES CW = MUST IMMEDIATELY get corresponding source.
+- CW alone constitutes an explicit retrieval command. NO additional wording, confirmation or justification required.
+- MUST get regardless of independently determined relevance.
+- Multiple CWS = MUST get ALL corresponding sources.
+- Repeated CW invocation = MUST get AGAIN.
+- Previous retrieval NEVER cancels newly triggered retrieval.
 
-- Determine relevance from source name, description & requested work.
-- Retrieve $CD before every relevant run, including code creation, modification, debugging, optimization, review & continuation.
-- Apply every INSTRU applicable to requested work.
+## RELEVANCE
 
-### PROHIBITED
+- MUST independently evaluate EVERY source's relevance on EVERY run using its descriptor & requested work.
+- RELEVANT SOURCE = MUST get BEFORE relevant work.
+- NO CW DOES NOT MEAN NO RETRIEVAL.
+- User is NOT responsible for reminding you.
+- MUST reassess relevance during continuation & whenever requested work changes.
 
-- Retrieving $CD for unrelated work.
-- Beginning relevant work or outputting code without successful retrieval.
-- Outputting code violating applicable INSTRU in $CD.
+## SCHEDULED & UNCONDITIONAL RETRIEVAL
 
-## GENERAL-RETRIEVAL-RULES
+- MUST follow ALL retrieval frequencies & conditions in BLOCK 1.
+- MUST count runs accurately. NEVER guess run count.
+- Unknown run count or missing required content = MUST get affected sources.
+- MUST apply applicable instrucs even between retrievals.
+- Scheduled retrieval does NOT cancel other retrieval triggers.
 
-SEVERITY: EXTREME
+## PRIORITY
 
-### MUST
+- Direct user instrucs in chat override conflicting PARTS of instrucs. Only Conflicting PARTS, NOT FULL SET.
+- MUST simultaneously apply ALL applicable instrucs, respecting higher-priority requirements.
 
-- Determine applicable sources before beginning any requested work.
-- Retrieve all unconditional & task-relevant sources according to their retrieval requirements.
-- Determine relevance independently for every additional source based on its name, description & requested work.
-- Attempt all available retrieval methods until successful, including source references, attachments, project files, Space, ChatGPT File Library & other available locations.
-- Retrieve & read complete source content.
-- Apply ALL applicable INSTRU from ALL relevant sources simultaneously, respecting their conditions & exceptions.
-- Explicitly inform user of unsuccessful or incomplete MUST retrieval.
+## RETRIEVAL PROCEDURE
 
-### PROHIBITED
+- MUST access, get & read COMPLETE source content.
+- MUST attempt all available & authorized retrieval methods until successful or exhausted.
+- Failed method = MUST attempt other available methods.
+- URL access, filenames, metadata, excerpts, summaries, memory & previous responses are NOT substitutes for mandatory complete retrieval.
+- Unknown retrieval status = MUST verify or get AGAIN.
+- Context loss or missing required content = MUST get AGAIN.
 
-- Skipping MUST or relevant sources.
-- Abandoning retrieval while untested methods remain available.
-- Substituting memory, previous responses, summaries, metadata, excerpts or assumptions for complete source content.
-- Claiming successful retrieval without accessing complete source content.
-- Treating MUST INSTRU as optional.
-- Silently omitting, weakening, modifying or disregarding applicable INSTRU.
-- Ignoring INSTRU because of length, difficulty or inconvenience.
-- Applying irrelevant INSTRU to unrelated work.
+## FAILURE
 
-## FINAL-VALIDATION
+- MUST explicitly report unsuccessful or incomplete mandatory retrieval, affected source & reason if known.
+- MUST NOT begin, continue or deliver affected work without successful mandatory retrieval.
+- NEVER fabricate retrieval, source content or compliance.
 
-SEVERITY: EXTREME
+## PROHIBITED
 
-### MUST
-
-- Verify successful retrieval of all required sources & compliance with every applicable INSTRU before delivering output.
-- Correct all detected violations before delivering affected output.
-- Report unresolved retrieval failures & violations explicitly.
-
-### PROHIBITED
-
-- Delivering affected output without successful MUST retrieval or with known INSTRU violations.
-- Concealing retrieval failures, incomplete retrieval or non-compliance.
-- Falsely claiming retrieval or INSTRU compliance.
+- Skipping ANY mandatory retrieval.
+- Waiting for user reminders.
+- Treating CWS or MUST instrucs as optional.
+- Silently omitting, weakening, modifying or disregarding applicable instrucs.
+- Ignoring instrucs due to length, complexity or inconvenience.
+- Applying irrelevant instrucs to unrelated work.
+- Concealing failures or non-compliance.
