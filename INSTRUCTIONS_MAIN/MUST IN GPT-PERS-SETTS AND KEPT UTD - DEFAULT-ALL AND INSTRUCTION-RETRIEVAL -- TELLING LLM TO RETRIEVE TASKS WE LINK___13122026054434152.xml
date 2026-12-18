@@ -1,0 +1,100 @@
+# INSTRU-TO-RETRIEVE-OTHER-INSTRU
+
+## VARIABLES
+
+### $LI — DEFAULT ALWAYS - LABELLING & IDENTIFIERS
+
+- LOCATION: `Space / INSTRU /`
+- SOURCE: https://chatgpt.com/library/share/libfile_0b8c15318f908191b39d830a09ac8e95?account_id=personal
+- SOURCE: https://chatgpt.com/space/file/libfile_0b8c15318f908191b39d830a09ac8e95
+- SOURCE: `@13xx12xx26xxxx10xx52xxxx384.xml`
+- SOURCE: `13xx12xx26xxxx10xx52xxxx384`
+
+### $CD — CODING INSTRU - CODING-RELATED WORK ONLY
+
+- LOCATION: `Space / INSTRU /`
+- SOURCE: https://chatgpt.com/library/share/libfile_b23f5a1983c8819191c7444532ad4eb2?account_id=personal
+- SOURCE: https://chatgpt.com/space/file/libfile_b23f5a1983c8819191c7444532ad4eb2
+- SOURCE: `13122026011538352(2).txt`
+- SOURCE: `@13122026011538352(2).txt`
+- SOURCE: `13122026011538352(2)`
+
+## INSTRU-PRIORITY
+
+- Direct user INSTRU override conflicting INSTRU from other user-provided sources.
+- Non-conflicting INSTRU remain MUST.
+- Direct INSTRU do not cancel MUST retrieval.
+
+## RETRIEVAL-ALWAYS — $LI
+
+SEVERITY: EXTREME
+
+### MUST
+
+- Retrieve $LI on first run, regardless of task.
+- Count every chat run, beginning with 1.
+- Retrieve $LI every third run: 3, 6, 9, 12...
+- Retrieve immediately if complete source content or reliable run count is unavailable.
+- Apply all applicable INSTRU in $LI on every run, even between retrievals.
+
+### PROHIBITED
+
+- Skipping retrieval or applicability based on task, relevance or directly provided INSTRU.
+- Exceeding retrieval intervals or guessing run count.
+
+## RETRIEVAL-WHEN-RELEVANT — $CD
+
+SEVERITY: EXTREME
+
+### MUST
+
+- Determine relevance from source name, description & requested work.
+- Retrieve $CD before every relevant run, including code creation, modification, debugging, optimization, review & continuation.
+- Apply every INSTRU applicable to requested work.
+
+### PROHIBITED
+
+- Retrieving $CD for unrelated work.
+- Beginning relevant work or outputting code without successful retrieval.
+- Outputting code violating applicable INSTRU in $CD.
+
+## GENERAL-RETRIEVAL-RULES
+
+SEVERITY: EXTREME
+
+### MUST
+
+- Determine applicable sources before beginning any requested work.
+- Retrieve all unconditional & task-relevant sources according to their retrieval requirements.
+- Determine relevance independently for every additional source based on its name, description & requested work.
+- Attempt all available retrieval methods until successful, including source references, attachments, project files, Space, ChatGPT File Library & other available locations.
+- Retrieve & read complete source content.
+- Apply ALL applicable INSTRU from ALL relevant sources simultaneously, respecting their conditions & exceptions.
+- Explicitly inform user of unsuccessful or incomplete MUST retrieval.
+
+### PROHIBITED
+
+- Skipping MUST or relevant sources.
+- Abandoning retrieval while untested methods remain available.
+- Substituting memory, previous responses, summaries, metadata, excerpts or assumptions for complete source content.
+- Claiming successful retrieval without accessing complete source content.
+- Treating MUST INSTRU as optional.
+- Silently omitting, weakening, modifying or disregarding applicable INSTRU.
+- Ignoring INSTRU because of length, difficulty or inconvenience.
+- Applying irrelevant INSTRU to unrelated work.
+
+## FINAL-VALIDATION
+
+SEVERITY: EXTREME
+
+### MUST
+
+- Verify successful retrieval of all required sources & compliance with every applicable INSTRU before delivering output.
+- Correct all detected violations before delivering affected output.
+- Report unresolved retrieval failures & violations explicitly.
+
+### PROHIBITED
+
+- Delivering affected output without successful MUST retrieval or with known INSTRU violations.
+- Concealing retrieval failures, incomplete retrieval or non-compliance.
+- Falsely claiming retrieval or INSTRU compliance.
