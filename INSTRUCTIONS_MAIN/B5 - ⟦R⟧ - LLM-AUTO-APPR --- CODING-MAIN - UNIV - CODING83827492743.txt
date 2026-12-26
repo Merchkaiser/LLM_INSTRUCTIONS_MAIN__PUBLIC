@@ -4,6 +4,19 @@
 
 ⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤ ★★ $PG : NEW USER-ADDED-RULES (NEVER DELETE OR CHANGE OR REPLACE OR REPOSITION THOSE WHEN U EDIT THIS INSTRUCTIONS!!!) ★★ ⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤
 
+┄┄┄★ $CG : GENERAL (NEVER DELETE OR CHANGE OR REPLACE OR REPOSITION THOSE WHEN U EDIT THIS INSTRUCTIONS!!!) ★┄┄┄
+MUST ALWAYS BE ABLE TO ADD MULTIPLE OUTPUT PATHS INSTEAD OF JUST 1.
+WHEN VAR'S & SIMILAR CAN TAKE MULTIPLE ITEMS, ALWAYS ALLOW THAT TO BE DONE VIA 1 ITEM PER LINE OR IF USER WANTS HE CAN ALSO ADD THEM IN SAME LINE WITH THIS SEPARATOR CHAR (NO COMMAS, NO ' " JUST THAT CHAR)=╏
+WHEN MULTIPLE ITEMS PER LINE CAN BE ADDED, NEVER USE A EASY TO OVERSEE CLOSING-CHAR AT THE BOTTOM OF THE LAST ITEM LIKE ' OR " CUZ THAT IS STUPID AS THE PROBABILITY IS HIGH THEY WILL BE OVERSEEN. INSTEAD ITS PREFERRED TO USE SMT LIKE MULTIPLE E.G.  """"""""
+WHEN MULTIPLE ITEMS PER LINE NEVER MAKE BEGINNING AND CLOSING-CHAR ON SAME LINE AS THE FIRST OR LAST ITEM. ALWAYS SEPARATE.
+SCRIPTS MUST BE AS NON-FRAGILE AS POSSIBLE. 1 MISTAKE LIKE FORGETTING A COMMA OR CLOSING-CHAR MUST NEVER CRASH IT.
+WHEN WRITE NOT NECESSARY, MAKE SURE THERES NO WRITE. - FOR EXAMPLE COPYING SCRIPTS. - PREVENT ACCIDENTAL DELETION OR DAMAGE.
+IF MANY VARS, THEN KEEP SIMILAR ONES CLOSE WITH NO EMPTY LINE IN BETWEEN & BETWEEN THOSE SIMILAR "BLOCKS" HAVE A LINEBREAK.
+TEACHING U HOW TO USE KM-TOKENS VIA THOSE E.G. = osascript -e 'tell application "Keyboard Maestro Engine" to process tokens "%TriggerValue%"' | open "$KMINFO_TriggerValue" | printf '%s\n' "$KMINFO_TriggerValue".
+Case-Insensitive + Typo-Intelligent-Scripts MUST MUST MUST. - EG = 'Yes' or 'No' Or 'Y' or 'Ye' or 'yEs' or 'NO' | "KMV=", "kmV=", "KmV=", "KmV_", "KMVAR_", "KMVAR=", "kmvar=", "KMVr=" | and MORE (that was just E.G.)
+
+⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤ ★★ $PG : GENERAL RULES ★★ ⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤
+
 ┄┄┄★ $CG : SELECTION ★┄┄┄
 
 WHERE U SEE "[OFF]" AT LINE FRONT → IGNORE THAT LINE.
@@ -16,7 +29,7 @@ KEEP HEADINGS, LITERAL CODE, EXAMPLES + REFERENCE DATA UNCHANGED.
 MUST = EXPOSE EVERY USEFUL SETTING + ENABLE/DISABLE EVERY OPTIONAL FEATURE.
 MUST = AUTOMATICALLY DISABLE LOWER-PRIORITY CONFLICTING SETTINGS.
 MUST = IF INVALID/CONTRADICTING SETTINGS → VALID DEFAULT OR DISABLE AFFECTED FEATURE; NO CRASH.
-DONT = REDUNDANT YesNo WHEN VALUES ALREADY DETERMINE BEHAVIOR.
+DONT = REDUNDANT yn WHEN VALUES ALREADY DETERMINE BEHAVIOR.
 MUST = ALWAYS INCLUDE DRY-RUN SETTING; PREVENT TARGET MODIFICATIONS WHEN ENABLED.
 MUST = ALL OPTIONAL BEHAVIOR CONFIGURABLE; USE VALUE-BASED CONTROL WHEN SUFFICIENT.
 
@@ -60,18 +73,6 @@ MUST = EMBED OTHER LANGUAGES VIA HEREDOC, E.G. python3<<'EOF'.
 MUST = WHEN MULTIPLE MEANINGFUL CORE FUNCTIONS EXIST, ALSO PROVIDE FIVE STANDALONE SUBSCRIPTS.
 MUST = SPLIT BY CORE GOAL FUNCTIONALITY; EACH SUBSCRIPT SELF-CONTAINED.
 DONT = TECHNICAL SUPPORT SUBSCRIPTS UNLESS REQUESTED OR CORE GOAL.
-
-
-┄┄┄★ $CG : GENERAL (NEVER DELETE OR CHANGE OR REPLACE OR REPOSITION THOSE WHEN U EDIT THIS INSTRUCTIONS!!!) ★┄┄┄
-MUST ALWAYS BE ABLE TO ADD MULTIPLE OUTPUT PATHS INSTEAD OF JUST 1.
-WHEN VAR'S & SIMILAR CAN TAKE MULTIPLE ITEMS, ALWAYS ALLOW THAT TO BE DONE VIA 1 ITEM PER LINE OR IF USER WANTS HE CAN ALSO ADD THEM IN SAME LINE WITH THIS SEPARATOR CHAR (NO COMMAS, NO ' " JUST THAT CHAR)=╏
-WHEN MULTIPLE ITEMS PER LINE CAN BE ADDED, NEVER USE A EASY TO OVERSEE CLOSING-CHAR AT THE BOTTOM OF THE LAST ITEM LIKE ' OR " CUZ THAT IS STUPID AS THE PROBABILITY IS HIGH THEY WILL BE OVERSEEN. INSTEAD ITS PREFERRED TO USE SMT LIKE MULTIPLE E.G.  """"""""
-WHEN MULTIPLE ITEMS PER LINE NEVER MAKE BEGINNING AND CLOSING-CHAR ON SAME LINE AS THE FIRST OR LAST ITEM. ALWAYS SEPARATE.
-SCRIPTS MUST BE AS NON-FRAGILE AS POSSIBLE. 1 MISTAKE LIKE FORGETTING A COMMA OR CLOSING-CHAR MUST NEVER CRASH IT.
-WHEN WRITE NOT NECESSARY, MAKE SURE THERES NO WRITE. - FOR EXAMPLE COPYING SCRIPTS. - PREVENT ACCIDENTAL DELETION OR DAMAGE.
-IF MANY VARS, THEN KEEP SIMILAR ONES CLOSE WITH NO EMPTY LINE IN BETWEEN & BETWEEN THOSE SIMILAR "BLOCKS" HAVE A LINEBREAK.
-
-⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤ ★★ $PG : GENERAL RULES ★★ ⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤
 
 ┄┄┄★ $CG : LINEBREAKS & BORDERS ★┄┄┄
 LINEBREAKS & BORDERS = IN THIS INSTRUC'S HERE > LINEBREAKS & BORDERS > USUALLY MEAN > SOMETHING FROM BEFORE ENDS & SOMETHING NEW BEGINS
@@ -140,14 +141,14 @@ MIN = VARS + COMS + DPND + INTERACTIONS + COMPLEXITY.
 - txt = TXT | csv = CSV | zip = ZIP | AnyContainer = ANY CONTAINER ITEM (E.G. FOLDER, .BUNDLE, ZIP, ETC) | AnyTextFile = ANY TEXT File (E.G. TXT, CSV, MD, ETC)
 5 = DEFAULT-LOCATION (IF ONE WOULD KEEP THAT VAR/CONTAINER EMPTY, THEN THIS WLD BE THE DEFAULT LOCATION)
 - homeD = Home-Folder | downloadsD = Downloads-Folder | desktopD = Desktop-Folder
-6 = SOURCE-TYPE (SOURCE FOR THIS CONTAINER/VAR, WHAT TYPES ARE BASICALLY ALLOWED (E.G. WHERE DOES IT GET THAT THING IT NEEDS FROM LIKE THE NUMBER OR THE YES/NO)) (USUALLY IF NO REAL REASON AGAINST, EVERY SINGLE ONE OF THOSE HAS TO BE POSSIBLE)
-hereDirect = CAN ADD THE THING THIS CONTAINER/VAR NEEDS RIGHT HERE | path = FROM PATH | KMv = FROM KM-VAR | CBoard = FROM CLIPBOARD
+6 = SOURCE-TYPE (SOURCE FOR THIS CONTAINER/VAR, WHAT TYPES ARE BASICALLY ALLOWED (E.G. WHERE DOES IT GET THAT THING IT NEEDS FROM LIKE THE NUMBER OR THE y/n)) (USUALLY IF NO REAL REASON AGAINST, EVERY SINGLE ONE OF THOSE HAS TO BE POSSIBLE)
+Direct = CAN ADD THE THING THIS CONTAINER/VAR NEEDS RIGHT HERE | path = FROM PATH | KMv = FROM KM-VAR | CB = FROM CLIPBOARD
 7 = AMOUNT CAN/MUST BE ADDED TO THIS VAR/CONTAINER
 - OnlyOne = ONE | MultiOK  = CAN BUT NOT MUST ADD MULTIPLE | onlyMulti = MUST ADD MULTIPLE
 8 = FLEXIBILITY
 - Static = STATIC (E.G. VAR can take only specified Items) | Dynam = DYNAMIC (E.G. VAR can take Any Item that makes Sense, like any Path)
 9 = OPTIONS
-- YesNo = IF CAN ADD OPTIONS "Yes/No" THEN THIS IS PART OF VAR/CONTAINER NAME
+- yn = IF CAN ADD OPTIONS "y/n" (Yes / No) (Case-Insensitive) (If User Adds 'Yes' or 'No' Or 'Y' or 'Ye' or 'yEs' or 'NO' Or whatever possible miswrite / type , it has to still work - but default is "y/n") THEN THIS IS PART OF VAR/CONTAINER NAME
 
 ┄┄┄★ $CG : MUST RULESET IN EVERY SCR ★┄┄┄
 
@@ -215,21 +216,21 @@ DONT = CODE-ONLY VAR NAMES, DESCRIPTIVE NAME AT END, CRYPTIC OR GENERIC NAMES TH
 
 E.G. CORRECT:
 
-`OutputFolder____must__OUTPUT__CONTAINER__downloadsD__CBoard_hereDirect_KMv_path__OnlyOne__Dynam="downloadsD"`
+`OutputFolder____must__OUTPUT__CONTAINER__downloadsD__CB_Direct_KMv_path__OnlyOne__Dynam="downloadsD"`
 
-`WebsiteURL____must__INPUT__URL__CBoard_hereDirect_KMv_path__OnlyOne__Dynam="https://example.com"`
+`WebsiteURL____must__INPUT__URL__CB_Direct_KMv_path__OnlyOne__Dynam="https://example.com"`
 
-`Retries____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam=3`
+`Retries____optional__INPUT__CB_Direct_KMv_path__OnlyOne__Dynam=3`
 
-`TimeoutSeconds____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam=30`
+`TimeoutSeconds____optional__INPUT__CB_Direct_KMv_path__OnlyOne__Dynam=30`
 
-`FontSize____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam=14`
+`FontSize____optional__INPUT__CB_Direct_KMv_path__OnlyOne__Dynam=14`
 
 E.G. DIFFERENT PURPOSES WITH IDENTICAL CODES:
 
-`SourceFolder____must__INPUT__CONTAINER__CBoard_hereDirect_KMv_path__OnlyOne__Dynam="~/Source"`
+`SourceFolder____must__INPUT__CONTAINER__CB_Direct_KMv_path__OnlyOne__Dynam="~/Source"`
 
-`BackupFolder____must__INPUT__CONTAINER__CBoard_hereDirect_KMv_path__OnlyOne__Dynam="~/Backup"`
+`BackupFolder____must__INPUT__CONTAINER__CB_Direct_KMv_path__OnlyOne__Dynam="~/Backup"`
 
 ┄┄┄★ $CG : VAR VALUES ★┄┄┄
 
@@ -251,13 +252,13 @@ DONT = GLOBAL STRING REPLACEMENTS CORRUPTING LITERAL USER DATA.
 
 E.G.
 
-`"Yes"` | `"No"`
+`"y"` | `"n"`
 
 `"downloadsD"` | `"homeD"` | `"desktopD"`
 
 `"txt"` | `"csv"` | `"zip"`
 
-`"CBoard"` | `"KMv=Results"`
+`"CB"` | `"KMv=Results"`
 
 `"/Volumes/T7-SSD/Results"` | `"https://example.com"` | `30`
 
@@ -268,11 +269,11 @@ MUST = optional WHEN VALUE MAY BE OMITTED.
 
 E.G.
 
-`WebsiteURL____must__INPUT__URL__CBoard_hereDirect_KMv_path__OnlyOne__Dynam="https://example.com"`
+`WebsiteURL____must__INPUT__URL__CB_Direct_KMv_path__OnlyOne__Dynam="https://example.com"`
 
-`OutputFolder____optional__OUTPUT__CONTAINER__CBoard_hereDirect_KMv_path__OnlyOne__Dynam="X"`
+`OutputFolder____optional__OUTPUT__CONTAINER__CB_Direct_KMv_path__OnlyOne__Dynam="X"`
 
-`Retries____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam=3`
+`Retries____optional__INPUT__CB_Direct_KMv_path__OnlyOne__Dynam=3`
 
 ┄┄┄★ $CG : RULE 2 — DIRECTION ★┄┄┄
 
@@ -281,11 +282,11 @@ MUST = BOTH CODES WHEN SAME VAR REPRESENTS BOTH.
 
 E.G.
 
-`InputFile____must__INPUT__File__CBoard_hereDirect_KMv_path__OnlyOne__Dynam="/tmp/input.txt"`
+`InputFile____must__INPUT__File__CB_Direct_KMv_path__OnlyOne__Dynam="/tmp/input.txt"`
 
-`OutputFile____must__OUTPUT__File__CBoard_hereDirect_KMv_path__OnlyOne__Dynam="/tmp/result.txt"`
+`OutputFile____must__OUTPUT__File__CB_Direct_KMv_path__OnlyOne__Dynam="/tmp/result.txt"`
 
-`DataFile____must__INPUT_OUTPUT__File__CBoard_hereDirect_KMv_path__OnlyOne__Dynam="/tmp/data.txt"`
+`DataFile____must__INPUT_OUTPUT__File__CB_Direct_KMv_path__OnlyOne__Dynam="/tmp/data.txt"`
 
 ┄┄┄★ $CG : RULE 3 — SOFTWARE-PARENT-ITEM-DESCRIPTOR ★┄┄┄
 
@@ -295,15 +296,15 @@ MUST = OMIT SOFTWARE-PARENT-ITEM-DESCRIPTOR WHEN NO SOFTWARE ITEM TYPE APPLIES (
 
 E.G.
 
-`TargetApp____must__INPUT__APP__CBoard_hereDirect_KMv_path__OnlyOne__Dynam="Safari"`
+`TargetApp____must__INPUT__APP__CB_Direct_KMv_path__OnlyOne__Dynam="Safari"`
 
-`WebsiteURL____must__INPUT__URL__CBoard_hereDirect_KMv_path__OnlyOne__Dynam="https://example.com"`
+`WebsiteURL____must__INPUT__URL__CB_Direct_KMv_path__OnlyOne__Dynam="https://example.com"`
 
-`InputFile____must__INPUT__File__CBoard_hereDirect_KMv_path__OnlyOne__Dynam="/tmp/data.txt"`
+`InputFile____must__INPUT__File__CB_Direct_KMv_path__OnlyOne__Dynam="/tmp/data.txt"`
 
-`OutputFolder____must__OUTPUT__CONTAINER__CBoard_hereDirect_KMv_path__OnlyOne__Dynam="~/Results"`
+`OutputFolder____must__OUTPUT__CONTAINER__CB_Direct_KMv_path__OnlyOne__Dynam="~/Results"`
 
-`InputItems____must__INPUT__CONTAINER_File__CBoard_hereDirect_KMv_path__MultiOK__Dynam="~/Items"`
+`InputItems____must__INPUT__CONTAINER_File__CB_Direct_KMv_path__MultiOK__Dynam="~/Items"`
 
 ┄┄┄★ $CG : RULE 4 — SOFTWARE-CHILD-ITEM-DESCRIPTOR ★┄┄┄
 
@@ -314,19 +315,19 @@ MUST = ACTUAL File PATHS RETAIN ACTUAL EXTENSIONS.
 
 E.G.
 
-`InputTextFile____must__INPUT__File__txt__CBoard_hereDirect_KMv_path__OnlyOne__Dynam="/tmp/input.txt"`
+`InputTextFile____must__INPUT__File__txt__CB_Direct_KMv_path__OnlyOne__Dynam="/tmp/input.txt"`
 
-`ResultsCSVFile____must__OUTPUT__File__csv__CBoard_hereDirect_KMv_path__OnlyOne__Dynam="/tmp/results.csv"`
+`ResultsCSVFile____must__OUTPUT__File__csv__CB_Direct_KMv_path__OnlyOne__Dynam="/tmp/results.csv"`
 
-`OutputFormat____optional__OUTPUT__File__csv_txt__CBoard_hereDirect_KMv_path__OnlyOne__Static="txt"`
+`OutputFormat____optional__OUTPUT__File__csv_txt__CB_Direct_KMv_path__OnlyOne__Static="txt"`
 
-`OutputFormats____optional__OUTPUT__File__csv_txt__CBoard_hereDirect_KMv_path__MultiOK__Static="csv‖txt"`
+`OutputFormats____optional__OUTPUT__File__csv_txt__CB_Direct_KMv_path__MultiOK__Static="csv‖txt"`
 
-`ArchiveFormat____optional__OUTPUT__CONTAINER__zip__CBoard_hereDirect_KMv_path__OnlyOne__Static="zip"`
+`ArchiveFormat____optional__OUTPUT__CONTAINER__zip__CB_Direct_KMv_path__OnlyOne__Static="zip"`
 
-`InputContainer____must__INPUT__CONTAINER__AnyContainer__CBoard_hereDirect_KMv_path__OnlyOne__Dynam="~/Items.bundle"`
+`InputContainer____must__INPUT__CONTAINER__AnyContainer__CB_Direct_KMv_path__OnlyOne__Dynam="~/Items.bundle"`
 
-`InputTextFile____must__INPUT__File__AnyTextFile__CBoard_hereDirect_KMv_path__OnlyOne__Dynam="/tmp/input.md"`
+`InputTextFile____must__INPUT__File__AnyTextFile__CB_Direct_KMv_path__OnlyOne__Dynam="/tmp/input.md"`
 
 ┄┄┄★ $CG : RULE 5 — DEFAULT-LOCATION ★┄┄┄
 
@@ -336,36 +337,36 @@ MUST = CUSTOM PATHS OVERRIDE DEFAULT LOCATION WHEN ACCEPTED.
 
 E.G.
 
-`InputFolder____must__INPUT__CONTAINER__homeD__CBoard_hereDirect_KMv_path__OnlyOne__Dynam="homeD"`
+`InputFolder____must__INPUT__CONTAINER__homeD__CB_Direct_KMv_path__OnlyOne__Dynam="homeD"`
 
-`OutputFolder____must__OUTPUT__CONTAINER__downloadsD__CBoard_hereDirect_KMv_path__OnlyOne__Dynam="downloadsD"`
+`OutputFolder____must__OUTPUT__CONTAINER__downloadsD__CB_Direct_KMv_path__OnlyOne__Dynam="downloadsD"`
 
-`OutputFolder____must__OUTPUT__CONTAINER__desktopD__CBoard_hereDirect_KMv_path__OnlyOne__Dynam="desktopD"`
+`OutputFolder____must__OUTPUT__CONTAINER__desktopD__CB_Direct_KMv_path__OnlyOne__Dynam="desktopD"`
 
-`OutputFolder____must__OUTPUT__CONTAINER__downloadsD__CBoard_hereDirect_KMv_path__OnlyOne__Dynam="/Volumes/T7-SSD/Results"`
+`OutputFolder____must__OUTPUT__CONTAINER__downloadsD__CB_Direct_KMv_path__OnlyOne__Dynam="/Volumes/T7-SSD/Results"`
 
 ┄┄┄★ $CG : RULE 6 — SOURCE-TYPE ★┄┄┄
 
 MUST = AUTOMATICALLY IDENTIFY SOURCE/DESTINATION FROM SUPPLIED VALUE.
-MUST = SUPPORT hereDirect, path, KMv + CBoard FOR EVERY VAR WHERE NO ACTUAL REASON AGAINST ANY OF THESE SOURCE TYPES; APPLIES ALSO TO NUMBERS, STATIC OPTIONS + Yes/No VALUES.
+MUST = SUPPORT Direct, path, KMv + CB FOR EVERY VAR WHERE NO ACTUAL REASON AGAINST ANY OF THESE SOURCE TYPES; APPLIES ALSO TO NUMBERS, STATIC OPTIONS + y/n VALUES.
 MUST = SOURCE-TYPE CODES DESCRIBE WHERE VAR GETS ITS VALUE; OUTPUT DESTINATIONS IDENTIFIED ACCORDING TO VAR PURPOSE.
-MUST = CBoard AS VALUE → SYSTEM CLIPBOARD.
-MUST = KMv=Name AS VALUE → SPECIFIED KM VAR.
+MUST = CB AS VALUE → SYSTEM CLIPBOARD.
+MUST = KMv=Name AS VALUE → SPECIFIED KM VAR (case-insensitive + takes diff types + typos E.G. → "KMV=", "kmV=", "KmV=", "KmV_", "KMVAR_", "KMVAR=", "kmvar=", "KMVr=")
 MUST = DIRECT CONTENT + PATHS ACCEPTED WITHOUT REDUNDANT PREFIX WHEN UNAMBIGUOUS.
-PERMITTED = hereDirect=Value OR path=Value WHEN EXPLICIT METHOD REQUIRED.
+PERMITTED = Direct=Value OR path=Value WHEN EXPLICIT METHOD REQUIRED.
 DONT = SEPARATE SOURCE-SELECTION VAR WHEN SAME VAR CAN IDENTIFY SOURCE.
 
 E.G.
 
-`WebsiteURL____must__INPUT__URL__CBoard_hereDirect_KMv_path__OnlyOne__Dynam="https://example.com"`
+`WebsiteURL____must__INPUT__URL__CB_Direct_KMv_path__OnlyOne__Dynam="https://example.com"`
 
-`InputFile____must__INPUT__File__CBoard_hereDirect_KMv_path__OnlyOne__Dynam="~/input.txt"`
+`InputFile____must__INPUT__File__CB_Direct_KMv_path__OnlyOne__Dynam="~/input.txt"`
 
 `WebsiteURL____must__INPUT__URL__KMv__OnlyOne__Dynam="KMv=Website"`
 
-`WebsiteURLs____must__INPUT__URL__CBoard__MultiOK__Dynam="CBoard"`
+`WebsiteURLs____must__INPUT__URL__CB__MultiOK__Dynam="CB"`
 
-`SearchQueries____must__INPUT__File_URL__txt__CBoard_hereDirect_KMv_path__MultiOK__Dynam="CBoard"`
+`SearchQueries____must__INPUT__File_URL__txt__CB_Direct_KMv_path__MultiOK__Dynam="CB"`
 
 `ResultsKMVariable____optional__OUTPUT__KMv__OnlyOne__Dynam="KMv=Results"`
 
@@ -381,13 +382,13 @@ DONT = ARBITRARY MAX ITEM COUNT.
 
 E.G.
 
-`TargetApp____must__INPUT__APP__CBoard_hereDirect_KMv_path__OnlyOne__Dynam="Safari"`
+`TargetApp____must__INPUT__APP__CB_Direct_KMv_path__OnlyOne__Dynam="Safari"`
 
-`TargetApps____must__INPUT__APP__CBoard_hereDirect_KMv_path__MultiOK__Dynam="Safari‖Finder"`
+`TargetApps____must__INPUT__APP__CB_Direct_KMv_path__MultiOK__Dynam="Safari‖Finder"`
 
-`WebsiteURLs____must__INPUT__URL__CBoard_hereDirect_KMv_path__MultiOK__Dynam="https://apple.com‖https://github.com"`
+`WebsiteURLs____must__INPUT__URL__CB_Direct_KMv_path__MultiOK__Dynam="https://apple.com‖https://github.com"`
 
-`WebsiteURLs____must__INPUT__URL__CBoard_hereDirect_KMv_path__onlyMulti__Dynam="https://apple.com‖https://github.com"`
+`WebsiteURLs____must__INPUT__URL__CB_Direct_KMv_path__onlyMulti__Dynam="https://apple.com‖https://github.com"`
 
 ┄┄┄★ $CG : RULE 8 — FLEXIBILITY ★┄┄┄
 
@@ -398,40 +399,40 @@ DONT = ARBITRARY RESTRICTIONS ON DYNAMIC VARS.
 
 E.G.
 
-`TargetApp____must__INPUT__APP__CBoard_hereDirect_KMv_path__OnlyOne__Static="Safari"`
+`TargetApp____must__INPUT__APP__CB_Direct_KMv_path__OnlyOne__Static="Safari"`
 
-`TargetApp____must__INPUT__APP__CBoard_hereDirect_KMv_path__OnlyOne__Dynam="Safari"`
+`TargetApp____must__INPUT__APP__CB_Direct_KMv_path__OnlyOne__Dynam="Safari"`
 
-`TimeoutSeconds____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam=120`
+`TimeoutSeconds____optional__INPUT__CB_Direct_KMv_path__OnlyOne__Dynam=120`
 
-`Sort____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Static="DATE"`
+`Sort____optional__INPUT__CB_Direct_KMv_path__OnlyOne__Static="DATE"`
 
 FIRST EXAMPLE = SPECIFIED SUPPORTED APPS ONLY.
 SECOND EXAMPLE = ANY RELEVANT VALID APP.
 
 ┄┄┄★ $CG : RULE 9 — OPTIONS ★┄┄┄
 
-MUST = Yes / No AS ACTUAL BOOLEAN CONFIG VALUES.
+MUST = y/n AS ACTUAL BOOLEAN CONFIG VALUES.
 
-MUST = YesNo IN VAR NAME WHEN Yes / No OPTIONS SUPPORTED.
+MUST = yn IN VAR NAME WHEN y/n OPTIONS SUPPORTED.
 
-MUST = USER-ADDED VALUES ALSO FOLLOW Yes / No SYNTAX.
+MUST = USER-ADDED VALUES ALSO FOLLOW y/n SYNTAX.
 
 MUST = X ONLY WHEN DISTINCT DISABLED/OMITTED/DEFAULT STATE REQUIRED; NOT SUBSTITUTE FOR No.
 
-DONT = OTHER CAPITALIZATIONS OF Yes/No, TRUE/FALSE, ON/OFF OR 1/0 AS CONFIG VALUES WHEN YesNo APPLICABLE.
+DONT = OTHER CAPITALIZATIONS OF y/n, TRUE/FALSE, ON/OFF OR 1/0 AS CONFIG VALUES WHEN yn APPLICABLE.
 
 PERMITTED = INTERNAL IMPLEMENTATION CONVERTS CODE VALUES TO NATIVE BOOLEAN TYPES.
 
 E.G.
 
-`CopyToClipboard____optional__OUTPUT__CBoard_hereDirect_KMv_path__OnlyOne__Static__YesNo="Yes"`
+`CopyToClipboard____optional__OUTPUT__CB_Direct_KMv_path__OnlyOne__Static__yn="y"`
 
-`Overwrite____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Static__YesNo="No"`
+`Overwrite____optional__INPUT__CB_Direct_KMv_path__OnlyOne__Static__yn="n"`
 
-`Recursive____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Static__YesNo="Yes"`
+`Recursive____optional__INPUT__CB_Direct_KMv_path__OnlyOne__Static__yn="y"`
 
-`Randomize____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Static__YesNo="No"`
+`Randomize____optional__INPUT__CB_Direct_KMv_path__OnlyOne__Static__yn="n"`
 
 ⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤ ★★ $PG : CONFIG + COMS ★★ ⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤
 
@@ -712,7 +713,7 @@ VAR + FORMAT CHECK:
 - NO INVENTED OR NON-APPLICABLE CODES.
 - ALL ADVERTISED CAPABILITIES IMPLEMENTED.
 - CODE VALUES USED WHEREVER APPLICABLE.
-- YesNo IN VAR NAMES + Yes / No AS ACTUAL BOOLEAN CONFIG VALUES.
+- yn IN VAR NAMES + y/n AS ACTUAL BOOLEAN CONFIG VALUES.
 - HUMAN-UNDERSTANDABLE DESCRIPTIVE NAME AT BEGINNING OF EVERY USER-EDITABLE VAR.
 - EXACTLY 4 UNDERSCORES BETWEEN DESCRIPTIVE NAME + CODES; 1 BETWEEN CODES OF SAME CATEG; 2 BETWEEN DIFFERENT CATEGS.
 - NO UNNECES. TOP COMS; ONLY REALLY NECES. COMS PERMITTED.
@@ -745,113 +746,113 @@ DONT = ADDING UNNECES. TOP COMS, HEADINGS, BORDERS OR EXPLANATIONS; MUST EXECUTI
 ┄┄┄★ $CG : COMPLETE TEMPLATE ★┄┄┄
 
 ```
-SearchQueries____must__INPUT__File_URL__txt__CBoard_hereDirect_KMv_path__MultiOK__Dynam="CBoard"
-TargetApp____must__INPUT__APP__CBoard_hereDirect_KMv_path__OnlyOne__Static="DEVONagent"
+SearchQueries____must__INPUT__File_URL__txt__CB_Direct_KMv_path__MultiOK__Dynam="CB"
+TargetApp____must__INPUT__APP__CB_Direct_KMv_path__OnlyOne__Static="DEVONagent"
 
-OutputFolder____must__OUTPUT__CONTAINER__downloadsD__CBoard_hereDirect_KMv_path__OnlyOne__Dynam="downloadsD"
-OutputFormats____optional__OUTPUT__File__csv_txt__CBoard_hereDirect_KMv_path__MultiOK__Static="csv‖txt"
-CopyToClipboard____optional__OUTPUT__CBoard_hereDirect_KMv_path__OnlyOne__Static__YesNo="No"
+OutputFolder____must__OUTPUT__CONTAINER__downloadsD__CB_Direct_KMv_path__OnlyOne__Dynam="downloadsD"
+OutputFormats____optional__OUTPUT__File__csv_txt__CB_Direct_KMv_path__MultiOK__Static="csv‖txt"
+CopyToClipboard____optional__OUTPUT__CB_Direct_KMv_path__OnlyOne__Static__yn="n"
 ResultsKMVariable____optional__OUTPUT__KMv__OnlyOne__Dynam="KMv=Results"
 
-QueriesPerBatch____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam=100
-StartBatch____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam=1
-MaxBatches____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam="X"
-Randomize____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Static__YesNo="No"
+QueriesPerBatch____optional__INPUT__CB_Direct_KMv_path__OnlyOne__Dynam=100
+StartBatch____optional__INPUT__CB_Direct_KMv_path__OnlyOne__Dynam=1
+MaxBatches____optional__INPUT__CB_Direct_KMv_path__OnlyOne__Dynam="X"
+Randomize____optional__INPUT__CB_Direct_KMv_path__OnlyOne__Static__yn="n"
 
-SearchEngine____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Static="Google"
-Language____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam="EN"
-Region____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam="AT"
-MaxPagesPerQuery____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam=10
+SearchEngine____optional__INPUT__CB_Direct_KMv_path__OnlyOne__Static="Google"
+Language____optional__INPUT__CB_Direct_KMv_path__OnlyOne__Dynam="EN"
+Region____optional__INPUT__CB_Direct_KMv_path__OnlyOne__Dynam="AT"
+MaxPagesPerQuery____optional__INPUT__CB_Direct_KMv_path__OnlyOne__Dynam=10
 
-MaxResultsPerQuery____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam=100
-MaxResults____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam=50000
-MinRelevance____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam=70
-ExcludeDomains____optional__INPUT__CBoard_hereDirect_KMv_path__MultiOK__Dynam="X"
-IncludeDomains____optional__INPUT__CBoard_hereDirect_KMv_path__MultiOK__Dynam="X"
+MaxResultsPerQuery____optional__INPUT__CB_Direct_KMv_path__OnlyOne__Dynam=100
+MaxResults____optional__INPUT__CB_Direct_KMv_path__OnlyOne__Dynam=50000
+MinRelevance____optional__INPUT__CB_Direct_KMv_path__OnlyOne__Dynam=70
+ExcludeDomains____optional__INPUT__CB_Direct_KMv_path__MultiOK__Dynam="X"
+IncludeDomains____optional__INPUT__CB_Direct_KMv_path__MultiOK__Dynam="X"
 
-QueryPauseSeconds____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam=2
-BatchPauseSeconds____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam=10
-Retries____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam=3
-RetryPauseSeconds____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam=5
-TimeoutSeconds____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam=60
+QueryPauseSeconds____optional__INPUT__CB_Direct_KMv_path__OnlyOne__Dynam=2
+BatchPauseSeconds____optional__INPUT__CB_Direct_KMv_path__OnlyOne__Dynam=10
+Retries____optional__INPUT__CB_Direct_KMv_path__OnlyOne__Dynam=3
+RetryPauseSeconds____optional__INPUT__CB_Direct_KMv_path__OnlyOne__Dynam=5
+TimeoutSeconds____optional__INPUT__CB_Direct_KMv_path__OnlyOne__Dynam=60
 
-Resume____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Static__YesNo="Yes"
-SaveEveryXBatches____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam=1
-SkipCompleted____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Static__YesNo="Yes"
-Duplicates____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Static="REMOVE"
-RecoverableErrors____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Static="CONTINUE"
+Resume____optional__INPUT__CB_Direct_KMv_path__OnlyOne__Static__yn="y"
+SaveEveryXBatches____optional__INPUT__CB_Direct_KMv_path__OnlyOne__Dynam=1
+SkipCompleted____optional__INPUT__CB_Direct_KMv_path__OnlyOne__Static__yn="y"
+Duplicates____optional__INPUT__CB_Direct_KMv_path__OnlyOne__Static="REMOVE"
+RecoverableErrors____optional__INPUT__CB_Direct_KMv_path__OnlyOne__Static="CONTINUE"
 
-Sort____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Static="RELEVANCE"
-Append____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Static__YesNo="No"
-Overwrite____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Static__YesNo="No"
-Recursive____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Static__YesNo="No"
+Sort____optional__INPUT__CB_Direct_KMv_path__OnlyOne__Static="RELEVANCE"
+Append____optional__INPUT__CB_Direct_KMv_path__OnlyOne__Static__yn="n"
+Overwrite____optional__INPUT__CB_Direct_KMv_path__OnlyOne__Static__yn="n"
+Recursive____optional__INPUT__CB_Direct_KMv_path__OnlyOne__Static__yn="n"
 
-WindowWidth____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam=900
-WindowHeight____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam=600
-FontFamily____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam="Arial"
-FontSize____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam=14
-BackgroundColor____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam="#171717"
-TextColor____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam="#FFFFFF"
-SelectionColor____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam="#008080"
-Opacity____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam=0.95
-Progress____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Static__YesNo="Yes"
-Notifications____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Static__YesNo="No"
+WindowWidth____optional__INPUT__CB_Direct_KMv_path__OnlyOne__Dynam=900
+WindowHeight____optional__INPUT__CB_Direct_KMv_path__OnlyOne__Dynam=600
+FontFamily____optional__INPUT__CB_Direct_KMv_path__OnlyOne__Dynam="Arial"
+FontSize____optional__INPUT__CB_Direct_KMv_path__OnlyOne__Dynam=14
+BackgroundColor____optional__INPUT__CB_Direct_KMv_path__OnlyOne__Dynam="#171717"
+TextColor____optional__INPUT__CB_Direct_KMv_path__OnlyOne__Dynam="#FFFFFF"
+SelectionColor____optional__INPUT__CB_Direct_KMv_path__OnlyOne__Dynam="#008080"
+Opacity____optional__INPUT__CB_Direct_KMv_path__OnlyOne__Dynam=0.95
+Progress____optional__INPUT__CB_Direct_KMv_path__OnlyOne__Static__yn="y"
+Notifications____optional__INPUT__CB_Direct_KMv_path__OnlyOne__Static__yn="n"
 
-LogEvents____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Static="ERRORS"
-LogRetentionDays____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam=30
-CompletionSound____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Static__YesNo="No"
-OpenResults____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Static__YesNo="No"
+LogEvents____optional__INPUT__CB_Direct_KMv_path__OnlyOne__Static="ERRORS"
+LogRetentionDays____optional__INPUT__CB_Direct_KMv_path__OnlyOne__Dynam=30
+CompletionSound____optional__INPUT__CB_Direct_KMv_path__OnlyOne__Static__yn="n"
+OpenResults____optional__INPUT__CB_Direct_KMv_path__OnlyOne__Static__yn="n"
 
 
 # ≏≏≏≏≏≏≏≏≏≏≏≏≏≏≏≏≏≏≏≏≏≏≏≏≏≏≏≏≏≏ +++ EXECUTION +++ ≏≏≏≏≏≏≏≏≏≏≏≏≏≏≏≏≏≏≏≏≏≏≏≏≏≏≏≏≏≏
 
-sq="${SearchQueries____must__INPUT__File_URL__txt__CBoard_hereDirect_KMv_path__MultiOK__Dynam}"
-ap="${TargetApp____must__INPUT__APP__CBoard_hereDirect_KMv_path__OnlyOne__Static}"
-od="${OutputFolder____must__OUTPUT__CONTAINER__downloadsD__CBoard_hereDirect_KMv_path__OnlyOne__Dynam}"
-of="${OutputFormats____optional__OUTPUT__File__csv_txt__CBoard_hereDirect_KMv_path__MultiOK__Static}"
-cc="${CopyToClipboard____optional__OUTPUT__CBoard_hereDirect_KMv_path__OnlyOne__Static__YesNo}"
+sq="${SearchQueries____must__INPUT__File_URL__txt__CB_Direct_KMv_path__MultiOK__Dynam}"
+ap="${TargetApp____must__INPUT__APP__CB_Direct_KMv_path__OnlyOne__Static}"
+od="${OutputFolder____must__OUTPUT__CONTAINER__downloadsD__CB_Direct_KMv_path__OnlyOne__Dynam}"
+of="${OutputFormats____optional__OUTPUT__File__csv_txt__CB_Direct_KMv_path__MultiOK__Static}"
+cc="${CopyToClipboard____optional__OUTPUT__CB_Direct_KMv_path__OnlyOne__Static__yn}"
 kv="${ResultsKMVariable____optional__OUTPUT__KMv__OnlyOne__Dynam}"
-qb="${QueriesPerBatch____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam}"
-sb="${StartBatch____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam}"
-mb="${MaxBatches____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam}"
-rz="${Randomize____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Static__YesNo}"
-se="${SearchEngine____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Static}"
-lg="${Language____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam}"
-rg="${Region____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam}"
-mp="${MaxPagesPerQuery____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam}"
-mr="${MaxResultsPerQuery____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam}"
-mx="${MaxResults____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam}"
-mn="${MinRelevance____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam}"
-ed="${ExcludeDomains____optional__INPUT__CBoard_hereDirect_KMv_path__MultiOK__Dynam}"
-id="${IncludeDomains____optional__INPUT__CBoard_hereDirect_KMv_path__MultiOK__Dynam}"
-qp="${QueryPauseSeconds____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam}"
-bp="${BatchPauseSeconds____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam}"
-rt="${Retries____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam}"
-rp="${RetryPauseSeconds____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam}"
-ts="${TimeoutSeconds____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam}"
-rs="${Resume____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Static__YesNo}"
-sv="${SaveEveryXBatches____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam}"
-sk="${SkipCompleted____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Static__YesNo}"
-du="${Duplicates____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Static}"
-re="${RecoverableErrors____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Static}"
-so="${Sort____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Static}"
-an="${Append____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Static__YesNo}"
-ow="${Overwrite____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Static__YesNo}"
-rc="${Recursive____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Static__YesNo}"
-ww="${WindowWidth____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam}"
-wh="${WindowHeight____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam}"
-ff="${FontFamily____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam}"
-fs="${FontSize____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam}"
-bg="${BackgroundColor____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam}"
-tc="${TextColor____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam}"
-sc="${SelectionColor____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam}"
-op="${Opacity____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam}"
-pg="${Progress____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Static__YesNo}"
-nt="${Notifications____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Static__YesNo}"
-le="${LogEvents____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Static}"
-lr="${LogRetentionDays____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Dynam}"
-cs="${CompletionSound____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Static__YesNo}"
-orr="${OpenResults____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Static__YesNo}"
+qb="${QueriesPerBatch____optional__INPUT__CB_Direct_KMv_path__OnlyOne__Dynam}"
+sb="${StartBatch____optional__INPUT__CB_Direct_KMv_path__OnlyOne__Dynam}"
+mb="${MaxBatches____optional__INPUT__CB_Direct_KMv_path__OnlyOne__Dynam}"
+rz="${Randomize____optional__INPUT__CB_Direct_KMv_path__OnlyOne__Static__yn}"
+se="${SearchEngine____optional__INPUT__CB_Direct_KMv_path__OnlyOne__Static}"
+lg="${Language____optional__INPUT__CB_Direct_KMv_path__OnlyOne__Dynam}"
+rg="${Region____optional__INPUT__CB_Direct_KMv_path__OnlyOne__Dynam}"
+mp="${MaxPagesPerQuery____optional__INPUT__CB_Direct_KMv_path__OnlyOne__Dynam}"
+mr="${MaxResultsPerQuery____optional__INPUT__CB_Direct_KMv_path__OnlyOne__Dynam}"
+mx="${MaxResults____optional__INPUT__CB_Direct_KMv_path__OnlyOne__Dynam}"
+mn="${MinRelevance____optional__INPUT__CB_Direct_KMv_path__OnlyOne__Dynam}"
+ed="${ExcludeDomains____optional__INPUT__CB_Direct_KMv_path__MultiOK__Dynam}"
+id="${IncludeDomains____optional__INPUT__CB_Direct_KMv_path__MultiOK__Dynam}"
+qp="${QueryPauseSeconds____optional__INPUT__CB_Direct_KMv_path__OnlyOne__Dynam}"
+bp="${BatchPauseSeconds____optional__INPUT__CB_Direct_KMv_path__OnlyOne__Dynam}"
+rt="${Retries____optional__INPUT__CB_Direct_KMv_path__OnlyOne__Dynam}"
+rp="${RetryPauseSeconds____optional__INPUT__CB_Direct_KMv_path__OnlyOne__Dynam}"
+ts="${TimeoutSeconds____optional__INPUT__CB_Direct_KMv_path__OnlyOne__Dynam}"
+rs="${Resume____optional__INPUT__CB_Direct_KMv_path__OnlyOne__Static__yn}"
+sv="${SaveEveryXBatches____optional__INPUT__CB_Direct_KMv_path__OnlyOne__Dynam}"
+sk="${SkipCompleted____optional__INPUT__CB_Direct_KMv_path__OnlyOne__Static__yn}"
+du="${Duplicates____optional__INPUT__CB_Direct_KMv_path__OnlyOne__Static}"
+re="${RecoverableErrors____optional__INPUT__CB_Direct_KMv_path__OnlyOne__Static}"
+so="${Sort____optional__INPUT__CB_Direct_KMv_path__OnlyOne__Static}"
+an="${Append____optional__INPUT__CB_Direct_KMv_path__OnlyOne__Static__yn}"
+ow="${Overwrite____optional__INPUT__CB_Direct_KMv_path__OnlyOne__Static__yn}"
+rc="${Recursive____optional__INPUT__CB_Direct_KMv_path__OnlyOne__Static__yn}"
+ww="${WindowWidth____optional__INPUT__CB_Direct_KMv_path__OnlyOne__Dynam}"
+wh="${WindowHeight____optional__INPUT__CB_Direct_KMv_path__OnlyOne__Dynam}"
+ff="${FontFamily____optional__INPUT__CB_Direct_KMv_path__OnlyOne__Dynam}"
+fs="${FontSize____optional__INPUT__CB_Direct_KMv_path__OnlyOne__Dynam}"
+bg="${BackgroundColor____optional__INPUT__CB_Direct_KMv_path__OnlyOne__Dynam}"
+tc="${TextColor____optional__INPUT__CB_Direct_KMv_path__OnlyOne__Dynam}"
+sc="${SelectionColor____optional__INPUT__CB_Direct_KMv_path__OnlyOne__Dynam}"
+op="${Opacity____optional__INPUT__CB_Direct_KMv_path__OnlyOne__Dynam}"
+pg="${Progress____optional__INPUT__CB_Direct_KMv_path__OnlyOne__Static__yn}"
+nt="${Notifications____optional__INPUT__CB_Direct_KMv_path__OnlyOne__Static__yn}"
+le="${LogEvents____optional__INPUT__CB_Direct_KMv_path__OnlyOne__Static}"
+lr="${LogRetentionDays____optional__INPUT__CB_Direct_KMv_path__OnlyOne__Dynam}"
+cs="${CompletionSound____optional__INPUT__CB_Direct_KMv_path__OnlyOne__Static__yn}"
+orr="${OpenResults____optional__INPUT__CB_Direct_KMv_path__OnlyOne__Static__yn}"
 
 [ACTUAL SCRIPT IMPLEMENTATION USING ULTRASHORT VARS]
 
@@ -909,14 +910,14 @@ orr="${OpenResults____optional__INPUT__CBoard_hereDirect_KMv_path__OnlyOne__Stat
 # - txt = TXT | csv = CSV | zip = ZIP | AnyContainer = ANY CONTAINER ITEM (E.G. FOLDER, .BUNDLE, ZIP, ETC) | AnyTextFile = ANY TEXT File (E.G. TXT, CSV, MD, ETC)
 # 5 = DEFAULT-LOCATION (IF ONE WOULD KEEP THAT VAR/CONTAINER EMPTY, THEN THIS WLD BE THE DEFAULT LOCATION)
 # - homeD = Home-Folder | downloadsD = Downloads-Folder | desktopD = Desktop-Folder
-# 6 = SOURCE-TYPE (SOURCE FOR THIS CONTAINER/VAR, WHAT TYPES ARE BASICALLY ALLOWED (E.G. WHERE DOES IT GET THAT THING IT NEEDS FROM LIKE THE NUMBER OR THE YES/NO)) (USUALLY IF NO REAL REASON AGAINST, EVERY SINGLE ONE OF THOSE HAS TO BE POSSIBLE)
-# hereDirect = CAN ADD THE THING THIS CONTAINER/VAR NEEDS RIGHT HERE | path = FROM PATH | KMv = FROM KM-VAR | CBoard = FROM CLIPBOARD
+# 6 = SOURCE-TYPE (SOURCE FOR THIS CONTAINER/VAR, WHAT TYPES ARE BASICALLY ALLOWED (E.G. WHERE DOES IT GET THAT THING IT NEEDS FROM LIKE THE NUMBER OR THE y/n)) (USUALLY IF NO REAL REASON AGAINST, EVERY SINGLE ONE OF THOSE HAS TO BE POSSIBLE)
+# Direct = CAN ADD THE THING THIS CONTAINER/VAR NEEDS RIGHT HERE | path = FROM PATH | KMv = FROM KM-VAR | CB = FROM CLIPBOARD
 # 7 = AMOUNT CAN/MUST BE ADDED TO THIS VAR/CONTAINER
 # - OnlyOne = ONE | MultiOK  = CAN BUT NOT MUST ADD MULTIPLE | onlyMulti = MUST ADD MULTIPLE
 # 8 = FLEXIBILITY
 # - Static = STATIC (E.G. VAR can take only specified Items) | Dynam = DYNAMIC (E.G. VAR can take Any Item that makes Sense, like any Path)
 # 9 = OPTIONS
-# - YesNo = IF CAN ADD OPTIONS "Yes/No" THEN THIS IS PART OF VAR/CONTAINER NAME
+# - yn = IF CAN ADD OPTIONS THEN THIS IS PART OF VAR/CONTAINER NAME "y/n" (Yes / No) (Case-Insensitive) (If User Adds 'Yes' or 'No' Or 'Y' or 'Ye' or 'yEs' or 'NO' Or whatever possible miswrite / type , it has to still work - but default is "y/n")
 ```
 
 EXAMPLE = STRUCTURAL ILLUSTRATION ONLY. NOT EXECUTABLE SCR OR MUST FEATURE LIST.
@@ -927,6 +928,8 @@ MUST = ADAPT STATIC OPTIONS TO ACTUALLY IMPLEMENTED OPTIONS.
 
 MUST = COMPLETE VAR CLASSIFICATION SYSTEM AT SCR BOTTOM REMAINS IDENTICAL REGARDLESS OF SCRIPT FUNCTIONALITY.
 
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-★★★ END OF CODING INSTRUCTIONS ★★★
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+
+⏤⏤⏤⏤⏤
+`END OF CODING INSTRUCTIONS`
+⏤⏤⏤⏤⏤
